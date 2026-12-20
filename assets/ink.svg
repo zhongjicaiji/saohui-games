@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="76" viewBox="0 0 270 76" preserveAspectRatio="none">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".07 .37" numOctaves="4" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="7"/></filter></defs>
+<g fill="#191917" filter="url(#grain)">
+<path d="M6 14L48 8 27 7 116 6 192 7 249 5 236 9 266 9 247 14 260 15 246 21 262 21 253 25 257 29 244 31 264 32 252 36 257 40 248 43 256 48 245 49 259 53 242 55 250 58 238 60 266 61 231 64 247 66 154 67 105 68 14 71 25 68 5 66 19 63 3 61 18 56 10 53 26 49 5 46 16 42 7 39 16 32 5 31 21 26 8 22 19 19Z"/>
+<path d="M18 7 118 3 177 5 76 7ZM151 71 262 65 238 68ZM3 19 92 8 54 15ZM5 70 148 66 65 71Z" opacity=".72"/>
+</g></svg>

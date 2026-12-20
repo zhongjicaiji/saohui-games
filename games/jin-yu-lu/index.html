@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080a0b">
+<title>烬雨录 · Ashes in the Rain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="surround"></div>
+<main id="stage" aria-label="烬雨录">
+ <canvas width="1600" height="900" id="art" aria-label="暗夜江湖，三场决战"></canvas>
+ <div id="screen" aria-live="polite"></div>
+ <div id="hud" hidden>
+  <div id="tips"><kbd>A</kbd><kbd>D</kbd> 移动 <kbd>W</kbd> 跃起 <kbd>J</kbd> 连斩 <kbd>K</kbd> 重斩 <kbd>L</kbd> 格挡 <kbd>空格</kbd> 闪避 <kbd>I</kbd> 惊鸿</div>
+  <div id="pad">
+   <button data-key="left" aria-label="左移">‹</button><button data-key="right" aria-label="右移">›</button>
+   <button data-key="jump">跃</button><button data-key="light">斩</button><button data-key="heavy">重</button>
+   <button data-key="guard">御</button><button data-key="dodge">闪</button><button data-key="ult">绝</button>
+  </div>
+ </div>
+ <div id="tools">
+  <button id="sound" title="声音（M）" aria-label="切换声音"><svg viewBox="0 0 40 40"><path d="M6 15h7l9-8v26l-9-8H6Z"/><path id="loud" d="M27 14Q33 20 27 26M31 9Q42 20 31 31"/><path id="quiet" d="M27 15l10 10m0-10L27 25"/></svg></button>
+  <button id="full" title="全屏（F）" aria-label="切换全屏"><svg viewBox="0 0 40 40"><path d="M6 16V7h10m8 0h10v9m0 8v9H24m-8 0H6v-9"/></svg></button>
+  <button id="pause" title="暂停（Esc）" aria-label="暂停" hidden><svg viewBox="0 0 40 40"><path d="M14 8v24M26 8v24" stroke-width="5"/></svg></button>
+ </div>
+</main>
+<div id="portrait">横屏游玩，视野更开阔</div>
+<script src="combat.js"></script>
+<script src="figures.js"></script>
+<script src="scene.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body></html>

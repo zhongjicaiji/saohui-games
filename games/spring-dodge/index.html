@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#aa0a03">
+  <title>过年亲戚连环盘问 · 极限闪避战</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='33' font-size='36'%3E🧧%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="speaker" viewBox="0 0 32 32"><path d="M4 11h5l8-6v22l-8-6H4z" fill="currentColor"/><path d="M21 10q6 6 0 12M25 6q10 10 0 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="silent" viewBox="0 0 32 32"><path d="M4 11h5l8-6v22l-8-6H4z" fill="currentColor"/><path d="m22 12 7 8m0-8-7 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="trophy" viewBox="0 0 40 40">
+    <g fill="#ffb100" stroke="#341000" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M17 21h6v10l7 2v4H10v-4l7-2z"/><path d="M11 6H2q0 15 15 16v-4Q6 17 6 10h5m18-4h9q0 15-15 16v-4q11-1 11-8h-5"/>
+    <path d="M8 3h24q0 23-12 23T8 3" fill="#ffdc3c"/><path d="M7 3h26v4H7z" fill="#ffed74"/></g><path fill="#ed7200" d="m20 8 2.2 4.1 4.5.5-3.3 3.3.8 4.3-4.2-2-4.2 2 .8-4.3-3.3-3.3 4.5-.5z"/></symbol>
+  <symbol id="pause" viewBox="0 0 32 32"><path fill="currentColor" d="M7 5h7v22H7zm11 0h7v22h-7z"/></symbol>
+  <symbol id="close" viewBox="0 0 32 32"><path d="m7 7 18 18M7 25 25 7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 46 46"><g stroke="#30120a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-14 22 22)"><rect x="11" y="4" width="24" height="38" rx="4" fill="#faf0c7"/><path fill="#69daed" d="M12 9h22v24H12z"/><path d="M22 37h2M5 13q-4 5 0 10m35-10q5 5 0 10" fill="none"/><path d="M19 21l3 3 5-6" stroke="#0b6873" fill="none"/></g></g></symbol>
+  <symbol id="shout" viewBox="0 0 46 46"><g stroke="#341406" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-15 23 23)"><path d="M8 24v16h8l-3-16" fill="#467bb6"/><path d="M14 16 33 7v29L14 27Z" fill="#fff7cd"/><rect x="3" y="15" width="12" height="13" rx="3" fill="#f34d25"/><path d="M34 6v31m6-16h4m-5-8 3-3m-3 20 3 3" fill="none"/></g></symbol>
+  <symbol id="timer" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="20" r="13"/><path d="M15 3h6m-3 1v3m0 6v7l5 3m4-13 3-3"/></g></symbol>
+  <symbol id="heart" viewBox="0 0 36 34"><path d="M18 31C15 28 2 20 2 11 2 1 13-1 18 7 24-1 34 1 34 11c0 9-12 17-16 20Z" fill="currentColor" stroke="#ffdda1" stroke-width="2.6"/><path d="M7 12q0-5 5-5" stroke="#ffede1" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="bolt" viewBox="0 0 50 50"><path d="M1 13 32 23l-7 4 21 6-32-1 6-5Z" stroke="#2a0f06" fill="#ffdc35" stroke-width="3" stroke-linejoin="round"/><path d="m17 25 12 9m-6-21 13 7" stroke="#ffec62" stroke-width="3"/></symbol>
+</svg>
+
+<main id="app">
+  <img id="sheet" src="assets/sprites.webp" alt="" hidden>
+  <img id="table" src="assets/table.webp" alt="" draggable="false">
+  <section id="home" aria-label="游戏首页">
+    <div id="art">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait.webp">
+        <img alt="" id="feast" src="assets/main.webp" draggable="false" fetchpriority="high">
+      </picture>
+      <h1><img src="assets/logo.webp" draggable="false" alt="过年亲戚连环盘问 · 极限闪避战"></h1>
+      <div id="confetti"></div>
+      <button class="quip q0" data-who="0"><span>月薪<b>几万</b>啊？</span></button>
+      <button class="quip q1" data-who="1"><span>买<b>房</b>了没？</span></button>
+      <button class="quip q2" data-who="2"><span>咋又<b>胖</b>了？</span></button>
+      <button class="quip q3" data-who="3"><span>有<b>对象</b>没？</span></button>
+    </div>
+    <div id="best" class="badge"><svg><use href="#trophy"/></svg>最高分 <strong id="best-score">0</strong></div>
+    <div id="launch">
+      <button class="primary" id="start">
+        <svg class="bang left"><use href="#bolt"/></svg>
+        <i></i><span>开始闪避</span><i></i>
+        <svg class="bang right"><use href="#bolt"/></svg>
+      </button>
+      <p id="goal">撑过 <b>45</b> 秒，活着下桌！</p>
+    </div>
+  </section>
+  <section id="battle" hidden aria-label="年夜饭战场">
+    <div id="status">
+      <div id="life" class="badge" aria-label="面子值">
+        <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
+      </div>
+      <div id="scorebox" class="badge"><svg><use href="#trophy"/></svg><b id="score">0</b></div>
+      <div id="chain"></div>
+    </div>
+    <div id="clock" class="badge"><svg><use href="#timer"/></svg><b id="seconds">45</b>秒</div>
+    <div id="talk">
+      <div class="head"><canvas class="sticker" id="rival" width="320" height="320"></canvas><b id="name"></b></div>
+      <div id="line"></div>
+    </div>
+    <canvas id="board" aria-label="左右移动躲开盘问，接红包和饺子"></canvas>
+    <div id="teach"></div>
+    <div id="controls">
+      <button class="move" id="left" aria-label="向左移动"><i></i></button>
+      <button class="skill" id="work"><svg><use href="#phone"/></svg><span>假装加班<small>无敌 3 秒</small></span><kbd>Q</kbd><em></em></button>
+      <button class="skill" id="retort"><svg><use href="#shout"/></svg><span>反向盘问<small>清空盘问</small></span><kbd>E</kbd><em></em></button>
+      <button class="move" id="right" aria-label="向右移动"><i></i></button>
+    </div>
+  </section>
+  <div id="options">
+    <button class="circle" id="sound" title="关闭声音" aria-label="关闭声音"><svg><use href="#speaker"/></svg></button>
+    <button class="circle" id="help" title="玩法说明" aria-label="玩法说明">?</button>
+    <button class="circle" id="stop" title="暂停" aria-label="暂停" hidden><svg><use href="#pause"/></svg></button>
+  </div>
+  <div id="cover" hidden>
+    <article id="guide" class="card" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+      <button class="circle close" id="close-help" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      <h2 id="guide-title">饭桌求生指南</h2>
+      <div class="tag">撑过 45 秒，就能活着下桌！</div>
+      <ul>
+        <li><canvas data-id="0"></canvas><div><b>左右闪避，保住面子</b><p id="instructions"></p></div></li>
+        <li><canvas data-id="3"></canvas><div><b>别接亲戚的话茬</b><p>撞上盘问掉一颗心，连躲能加分。三颗心全掉就当场社死！</p></div></li>
+        <li><canvas data-id="7"></canvas><div><b>红包加 88 分，饺子回一颗心</b><p>满血吃饺子额外加 66 分。</p></div></li>
+        <li><svg><use href="#phone"/></svg><div><b>假装加班 <kbd>Q</kbd>　反向盘问 <kbd>E</kbd></b><p>加班无敌 3 秒，反问清空全屏盘问。冷却结束就能再用。</p></div></li>
+      </ul>
+      <button class="primary action" id="got-it">懂了，开席！</button>
+    </article>
+    <article id="paused" class="card compact" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <canvas class="portrait" data-id="0"></canvas>
+      <h2 id="pause-title">借口上厕所</h2>
+      <p>全桌都在等你回来接着问。</p>
+      <div class="pause-tips">左右移动躲盘问，接红包加分，吃饺子回血。</div>
+      <button class="primary action" id="resume">回桌继续</button>
+      <button class="plain" id="exit">返回首页</button>
+    </article>
+    <article id="result" class="card compact" role="dialog" aria-modal="true" aria-labelledby="verdict" hidden>
+      <canvas class="portrait" id="outcome" width="400" height="400"></canvas>
+      <h2 id="verdict"></h2>
+      <div id="rank" class="tag"></div>
+      <div id="numbers"><div><strong id="last-score"></strong>得分</div><div><strong id="survived"></strong>存活秒数</div><div><strong id="maxchain"></strong>最高连躲</div></div>
+      <div id="sentence"><b id="killer"></b><p id="last-words"></p></div>
+      <button class="primary action" id="replay">再吃一顿</button>
+      <div class="actions"><button class="plain" id="return">返回首页</button><button class="plain" id="save">保存战报</button></div>
+    </article>
+  </div>
+</main>
+<script src="lines.js"></script>
+<script src="voices.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

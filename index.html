@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6efdf">
+<title>墨游阁 · 游戏大厅</title>
+<meta name="description" content="走进墨游阁，畅玩烬雨录、过年亲戚连环盘问和便便大作战。无需下载，手机电脑都能玩。">
+<meta property="og:title" content="墨游阁 · 游戏大厅">
+<meta property="og:description" content="一卷水墨，三场奇遇。">
+<meta property="og:image" content="https://zhongjicaiji.github.io/saohui-games/assets/bridge.webp">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/brush.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/hero.webp" as="image">
+<link rel="stylesheet" href="lobby.css">
+<script defer src="lobby.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.8" cy="17.8" rx="3.3" ry="2.6" transform="rotate(-15 5.8 17.8)"/><ellipse cx="17.8" cy="15.8" rx="3.3" ry="2.6" transform="rotate(-15 17.8 15.8)"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.6 4.1 13C-1.1 7.2 6.2-.3 12 5.9 17.8-.3 25.1 7.2 19.9 13Z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.9a1 1 0 0 1 1.5-.9l13 8.1a1 1 0 0 1 0 1.8L7.5 21A1 1 0 0 1 6 20.1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24"><path d="M10 5H4v15h15v-6M12 12 21 3m-7 0h7v7"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 3"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4l7-7M4 12l7 7"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="./" aria-label="墨游阁首页"><img src="assets/mark.svg" width="42" height="42" alt="">墨游阁</a>
+  <nav aria-label="大厅导航">
+   <button data-view="home" aria-current="page">游戏大厅</button>
+   <button data-view="likes">我的收藏</button>
+   <button data-view="recent">最近游玩</button>
+  </nav>
+  <div class="tools">
+   <button class="icon mobileSearch" type="button" aria-label="搜索游戏" aria-expanded="false"><svg><use href="#search"/></svg></button>
+   <form role="search" id="finder">
+    <svg><use href="#search"/></svg>
+    <input id="query" type="search" placeholder="搜索游戏" autocomplete="off" maxlength="50" aria-label="搜索游戏">
+    <button type="button" class="icon" id="clear" aria-label="清空搜索" hidden><svg><use href="#x"/></svg></button>
+    <kbd>/</kbd>
+   </form>
+   <button type="button" class="icon" id="song" aria-label="开启大厅音乐" title="开启大厅音乐" aria-pressed="false"><svg><use href="#music"/></svg></button>
+   <button type="button" class="icon fullscreen" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="feature" aria-label="精选游戏" aria-roledescription="轮播图">
+  <div class="paint" aria-hidden="true"><img src="assets/hero.webp" alt="" fetchpriority="high" id="scene"></div>
+  <div class="wrap featureWrap">
+   <div class="story">
+    <div class="recommend"><i></i>精选推荐<i></i></div>
+    <div id="featureText" aria-live="polite" aria-atomic="true">
+     <h1><img src="assets/title.webp" alt="烬雨录"><span class="stamp">武侠</span></h1>
+     <p>一蓑烟雨，一剑入江湖。</p>
+    </div>
+    <div class="actions">
+     <button id="start" class="ink"><svg><use href="#play"/></svg>开始游戏</button>
+     <button class="favorite" id="pin" title="收藏" aria-label="收藏" aria-pressed="false"><svg><use href="#heart"/></svg></button>
+    </div>
+    <div class="slider">
+     <button class="arrow" aria-label="上一款游戏" id="prev"><svg><use href="#left"/></svg></button>
+     <div id="pages" role="group" aria-label="切换推荐游戏"></div>
+     <button class="arrow" aria-label="下一款游戏" id="next"><svg><use href="#right"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap library" aria-labelledby="heading">
+  <div class="sectionHead">
+   <div class="heading"><h2 id="heading">全部游戏</h2><i class="ornament" aria-hidden="true"></i></div>
+   <div class="filters" role="group" aria-label="按分类筛选">
+    <button data-type="全部" aria-pressed="true">全部</button>
+    <button data-type="动作" aria-pressed="false">动作</button>
+    <button data-type="闪避" aria-pressed="false">闪避</button>
+    <button data-type="休闲" aria-pressed="false">休闲</button>
+   </div>
+   <button type="button" id="erase" hidden>清空记录</button>
+  </div>
+  <div id="grid"></div>
+  <div id="empty" hidden>
+    <svg><use href="#heart"/></svg>
+    <h3></h3><p></p><button class="ink" id="explore">浏览全部游戏</button>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><div></div><img src="assets/mark.svg" alt="" width="23" height="23"><span>墨游阁</span><div></div></footer>
+<dialog id="player" aria-labelledby="current">
+ <div class="playerBar">
+  <button id="exit"><svg><use href="#back"/></svg>返回大厅</button>
+  <strong id="current"></strong>
+  <div>
+   <a id="original" target="_blank" rel="noopener" aria-label="在新标签页打开游戏" title="在新标签页打开游戏"><svg><use href="#link"/></svg></a>
+   <button class="icon fullscreen" title="全屏" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+ </div>
+ <div class="frameBox"></div>
+</dialog>
+<dialog id="ask" aria-labelledby="question">
+ <h3 id="question">清空最近游玩记录？</h3>
+ <p>收藏和游戏存档都会保留。</p>
+ <form method="dialog"><button value="no">取消</button><button value="yes">清空</button></form>
+</dialog>
+<output id="message" role="status"></output>
+</body>
+</html>
